@@ -16,8 +16,13 @@ export function Header({ route }: HeaderProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    const onNavigate = () => setOpen(false)
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('hashchange', onNavigate)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('hashchange', onNavigate)
+    }
   }, [open])
 
   const skipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
