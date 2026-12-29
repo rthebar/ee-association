@@ -73,3 +73,4 @@ export default defineConfig([
 ])
 
 ```
+Hello from CET EE Association
