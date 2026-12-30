@@ -394,6 +394,7 @@ dialog p {
   nav {
     display: none;
     top: 100%;
+    position: absolute;
     background: var(--ink);
     left: 0;
     width: 100%;
