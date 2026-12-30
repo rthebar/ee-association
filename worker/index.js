@@ -35,7 +35,7 @@ async function isAuthed(request, env) {
  if (!exp || !sig || Number(exp) < Date.now()) return false
  return equal(sig, (await signSession(env, exp)).split('.')[1])
 }
-function sessionCookie(request, env, exp) {
+async function sessionCookie(request, env, exp) {
  const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : ''
  return `${COOKIE}=${await signSession(env, exp)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_SECONDS}${secure}`
 }

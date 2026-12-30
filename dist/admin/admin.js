@@ -20,7 +20,7 @@
  }
  const hasBackend = backend !== 'local'
  if (probe && probe.error) {
-  $('login-error').textContent = 'Worker backend is missing its password secret. Run: npx wrangler secret put ADMIN_PASSWORD'
+  $('login-error').textContent = 'Worker backend is not configured: set ADMIN_PASSWORD and the EE_CONTENT KV namespace (see SETUP.md).'
   $('login-error').className = 'notice err show'
  }
 
