@@ -379,7 +379,7 @@ dialog p {
   .hero img {
     width: 59%;
   }
-  nav {
+  header nav {
     gap: 16px;
   }
   .brand {
@@ -391,7 +391,7 @@ dialog p {
     display: block;
     padding: 10px;
   }
-  nav {
+  header nav {
     display: none;
     top: 100%;
     position: absolute;
@@ -400,7 +400,7 @@ dialog p {
     width: 100%;
     padding: 12px 6% 24px;
   }
-  nav.open {
+  header nav.open {
     display: grid;
     gap: 5px;
   }
@@ -1341,4 +1341,45 @@ dialog .actions {
   height: 100%;
   background: var(--blue);
   border-right: 2px solid var(--ink);
+}
+
+
+
+
+
+.admin-bar .brand,
+.admin-bar .tag,
+.bar-right a,
+.bar-right button {
+  white-space: nowrap;
+}
+
+.bar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 570px) {
+  .admin-bar .row {
+    flex-wrap: wrap;
+  }
+  .admin-bar > .row {
+    height: auto;          /* overrides header .row { height: 60px } */
+    padding-block: 10px;
+    justify-content: space-between;
+    row-gap: 10px;
+  }
+  .admin-bar .brand {
+    font-size: 19px;
+  }
+  .bar-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+
+#mode {
+  display: none;
 }
