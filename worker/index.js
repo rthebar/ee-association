@@ -43,6 +43,12 @@ async function sessionCookie(request, env, exp) {
 async function handleApi(request, env, path) {
  if (!env.CONTENT || !env.ADMIN_PASSWORD) return json({ error: 'Backend is not configured' }, 503)
 
+ // Public read of published content only (drafts stay private).
+ if (path === '/api/content' && request.method === 'GET') {
+  const raw = await env.CONTENT.get('site_content')
+  const row = raw ? JSON.parse(raw) : null
+  return json(row && row.published ? row : { data: null, published: false, updated_at: row?.updated_at || null })
+ }
  if (path === '/api/session' && request.method === 'GET') {
   return json({ authenticated: await isAuthed(request, env) })
  }
@@ -58,10 +64,6 @@ async function handleApi(request, env, path) {
  }
  if (!(await isAuthed(request, env))) return json({ error: 'Sign in required' }, 401)
 
- if (path === '/api/content' && request.method === 'GET') {
-  const raw = await env.CONTENT.get('site_content')
-  return json(raw ? JSON.parse(raw) : { data: null, published: false, updated_at: null })
- }
  if (path === '/api/content' && request.method === 'PUT') {
   const body = await request.json()
   if (!body || typeof body.data !== 'object' || !body.data) return json({ error: 'Invalid content' }, 400)

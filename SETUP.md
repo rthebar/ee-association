@@ -4,25 +4,24 @@ The backend lives in `worker/index.js` — a Cloudflare Worker that serves `dist
 
 Content and uploaded images are stored in one Cloudflare KV namespace. The admin password is a Cloudflare secret set via CLI (never committed to GitHub).
 
-## One-time setup (4 commands)
+## Status: live
 
-From this folder, in PowerShell:
+The `ee-association` Worker is deployed at `https://ee-association.i-am-bharath-r-p.workers.dev`.
+- KV namespace `EE_CONTENT` is created and bound as `CONTENT` in `wrangler.toml`.
+- `ADMIN_PASSWORD` is set as a Worker secret (never in GitHub).
+- Future pushes to GitHub automatically run `npm run build` and `npx wrangler deploy`.
+
+To change the admin password: `npx wrangler secret put ADMIN_PASSWORD`.
+
+### If you need to set it up from scratch again
 
 ```powershell
 npx wrangler login
 npx wrangler kv namespace create EE_CONTENT
-```
-
-Copy the `id` printed by the second command into `wrangler.toml`, replacing `REPLACE_WITH_YOUR_KV_NAMESPACE_ID`.
-
-```powershell
+# copy the printed id into wrangler.toml
 npx wrangler secret put ADMIN_PASSWORD
 npx wrangler deploy
 ```
-
-`ADMIN_PASSWORD` is your admin login password — choose a strong one and don't commit it anywhere.
-
-That's it. Visit `https://<your-worker-domain>/admin` and sign in.
 
 ## Using `/admin`
 

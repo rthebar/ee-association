@@ -5,7 +5,7 @@ compatibility_date = "2026-01-01"
 # Create this namespace once: npx wrangler kv namespace create EE_CONTENT
 [[kv_namespaces]]
 binding = "CONTENT"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "b06b48108f5c491eaf661bfe464e46e6"
 
 [assets]
 directory = "./dist"
