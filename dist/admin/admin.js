@@ -560,7 +560,7 @@
       const num = "P" + String(i + 1).padStart(3, "0");
       const details = document.createElement("details");
       details.className = "promise-editor";
-      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="${esc(item.short)}"></label></div><label>Description<textarea data-f="description">${esc(item.description)}</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">${esc((item.activities || []).join('\n'))}</textarea></label></div>`;
+      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="${esc(item.short)}"></label></div><label>Description<textarea data-f="description">${esc(item.description)}</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">${esc((item.activities || []).join('\n'))}</textarea></label><div class="updates-editor"><h4>Updates</h4><p class="hint">Each update is shown on the public page as a dated timeline entry. Add a note and photos as proof.</p><div class="update-list"></div><button type="button" class="btn update-add">+ Add update</button></div></div>`;
       details.querySelector("[data-f=progress]").onchange = (e) => {
         item.progress = e.target.value === "" ? null : Number(e.target.value);
       };
@@ -576,6 +576,86 @@
           .map((s) => s.trim())
           .filter(Boolean);
       };
+      item.updates = Array.isArray(item.updates) ? item.updates : [];
+      const editor = details.querySelector(".updates-editor");
+      function renderUpdates() {
+        const entries = editor.querySelector(".update-list");
+        entries.innerHTML = "";
+        item.updates.forEach((entry, k) => {
+          if (!entry || typeof entry !== "object")
+            entry = item.updates[k] = {};
+          if (!Array.isArray(entry.photos)) entry.photos = [];
+          const row = document.createElement("div");
+          row.className = "update-item";
+          row.innerHTML =
+            '<div class="form-row"><label>Date<input type="date" data-u="date" value="' +
+            esc(entry.date || "") +
+            '"></label><div class="mini-actions"><button type="button" class="danger" data-del="1">Remove update</button></div></div><label>What happened<textarea data-u="text" rows="3" placeholder="e.g. First ELITE talk held for second-year students.">' +
+            esc(entry.text || "") +
+            '</textarea></label><label>Add photos<input type="file" accept="image/*" multiple data-u="file"></label><div class="thumb-list update-photos"></div>';
+          const thumbs = row.querySelector(".update-photos");
+          entry.photos.forEach((src, j) => {
+            const photo = document.createElement("div");
+            photo.className = "thumb";
+            photo.innerHTML =
+              '<img src="' +
+              esc(src) +
+              '" alt="Update photo"><button type="button" aria-label="Remove photo">×</button>';
+            photo.querySelector("button").onclick = () => {
+              entry.photos.splice(j, 1);
+              renderUpdates();
+            };
+            thumbs.append(photo);
+          });
+          row.querySelector("[data-u=date]").oninput = (e) => {
+            entry.date = e.target.value;
+          };
+          row.querySelector("[data-u=text]").oninput = (e) => {
+            entry.text = e.target.value;
+          };
+          row.querySelector("[data-u=file]").onchange = async (e) => {
+            const files = Array.from(e.target.files || []);
+            e.target.value = "";
+            if (!files.length) return;
+            e.target.disabled = true;
+            try {
+              for (const file of files)
+                entry.photos.push(await uploadImage(file));
+            } catch (error) {
+              notify("Image upload failed: " + error.message, false);
+            }
+            renderUpdates();
+          };
+          row.querySelector("[data-del]").onclick = () => {
+            if (!confirm("Remove this update from the timeline?")) return;
+            item.updates.splice(k, 1);
+            renderUpdates();
+          };
+          entries.append(row);
+        });
+      }
+      editor.querySelector(".update-add").onclick = () => {
+        const now = new Date();
+        item.updates.push({
+          date:
+            now.getFullYear() +
+            "-" +
+            String(now.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(now.getDate()).padStart(2, "0"),
+          text: "",
+          photos: [],
+        });
+        renderUpdates();
+        const field = editor.querySelector(
+          ".update-item:last-child [data-u=text]",
+        );
+        if (field) {
+          field.focus();
+          field.scrollIntoView({ block: "center" });
+        }
+      };
+      renderUpdates();
       list.append(details);
     });
   }
