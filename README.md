@@ -1,76 +1,23 @@
-# React + TypeScript + Vite
+# EE Association · CET
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Static site + Cloudflare Worker backend for the EE Association, CET.
 
-Currently, two official plugins are available:
+- `dist/` — the built site (static HTML/CSS/JS, incl. hidden `/admin` editor)
+- `worker/index.js` — Cloudflare Worker: static asset serving, password-protected `/api/*`, `/assets/*` uploads
+- `wrangler.toml` — Worker `ee-association` + KV namespace `EE_CONTENT` + `[assets]` from `dist/`
+- `build.mjs` — generates the 11 manifesto detail pages and validates links/redirects
+- `dev.mjs` — local dev server emulating the Worker API
+- `SETUP.md` — full deployment and admin setup instructions
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local run
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm run build
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open `http://localhost:3000` and `http://localhost:3000/admin` (local password `cet-ee-admin`, or set `$env:ADMIN_PASSWORD`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Deploy to Cloudflare Workers
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-Hello from CET EE Association
+See `SETUP.md`. In short: create the `EE_CONTENT` KV namespace, put its ID in `wrangler.toml`, set `ADMIN_PASSWORD` as a Worker secret, then `npx wrangler deploy`. No secrets are stored in this repo.

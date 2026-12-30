@@ -1,0 +1,12 @@
+name = "ee-association"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+# Create this namespace once: npx wrangler kv namespace create EE_CONTENT
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
