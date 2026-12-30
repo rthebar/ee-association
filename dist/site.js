@@ -9,36 +9,7 @@ $("nav").onclick = () => menu(false);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") menu(false);
 });
-function linkOrText(parent, label, href) {
-  const el = document.createElement(href ? "a" : "span");
-  el.textContent = label;
-  if (href) el.href = href;
-  parent.append(el);
-}
 function renderLive() {
-  if ($("contact")) {
-    for (const role of ["secretary", "jointSecretary"]) {
-      const person = association[role] || {};
-      $(role).querySelector("strong").textContent =
-        person.name || "To be announced";
-      linkOrText(
-        $(role),
-        person.phone || "Phone pending",
-        person.phone ? "tel:" + person.phone.replace(/[^+0-9]/g, "") : "",
-      );
-    }
-    const ig = (association.instagram || "").replace(/^@/, "");
-    linkOrText(
-      $("social"),
-      ig ? "@" + ig : "Handle pending",
-      ig ? "https://www.instagram.com/" + ig + "/" : "",
-    );
-    linkOrText(
-      $("email"),
-      association.email || "Email pending",
-      association.email ? "mailto:" + association.email : "",
-    );
-  }
   for (const kind of ["notes", "videos", "papers"]) {
     if (!$(kind)) continue;
     for (const [semester, url] of Object.entries(association[kind] || {})) {

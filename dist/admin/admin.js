@@ -560,7 +560,7 @@
       const num = "P" + String(i + 1).padStart(3, "0");
       const details = document.createElement("details");
       details.className = "promise-editor";
-      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="' + esc(item.short) + '"></label></div><label>Description<textarea data-f="description">' + esc(item.description) + '</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">' + esc((item.activities || []).join('\n')) + '</textarea></label></div>`;
+      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="${esc(item.short)}"></label></div><label>Description<textarea data-f="description">${esc(item.description)}</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">${esc((item.activities || []).join('\n'))}</textarea></label></div>`;
       details.querySelector("[data-f=progress]").onchange = (e) => {
         item.progress = e.target.value === "" ? null : Number(e.target.value);
       };

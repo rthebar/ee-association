@@ -10,7 +10,7 @@ const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 
 const nav = `
 <header><div class="wrap row"><a class="brand" href="/"><i class="bolt"></i> EE ASSOCIATION</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/">Home</a><a href="/events/">Events</a><a href="/technical/">Technical</a><a href="/cultural/">Cultural</a><a href="/placements/">Placements</a><a href="/academics/">Academics</a><a href="/manifesto/" class="on" aria-current="page">Manifesto</a><a href="/about/">About</a></nav></div></header>`
-const footer = `<footer><div class="wrap row"><strong>EE Association · CET Trivandrum</strong><a href="/">Home</a></div></footer>`
+const footer = `<footer></footer><script src="/footer.js"></script>`
 
 let written = 0
 for (const item of content.manifesto) {
