@@ -1406,6 +1406,12 @@ dialog .actions {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 2px solid var(--ink);
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.detail-facts .progress-head small,
+.detail-facts .progress-head strong {
+  white-space: nowrap;
 }
 .detail-more .promise-activity-list {
   margin: 0;
@@ -1504,7 +1510,7 @@ dialog .actions {
 }
 .timeline-photos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -1512,6 +1518,7 @@ dialog .actions {
   display: block;
   padding: 0;
   aspect-ratio: 4 / 3;
+  max-width: 460px;
   border: 2px solid var(--ink);
   background: var(--paper);
   box-shadow: 3px 3px var(--ink);

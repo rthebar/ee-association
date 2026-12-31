@@ -9,13 +9,24 @@ const escHtml = (s) =>
 // paths, absolute https URLs or local-demo data URLs.
 const photoUrl = (src) =>
   /^(\/|https:\/\/|data:image\/)/.test(String(src || "")) ? escHtml(src) : "";
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 function shortDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
   if (!m) return iso ? escHtml(iso) : "Date not recorded";
-  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString(
-    "en-GB",
-    { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
-  );
+  return +m[3] + " " + MONTHS[+m[2] - 1] + " " + m[1];
 }
 function renderUpdate(update) {
   const iso = /^\d{4}-\d{2}-\d{2}/.test(String(update.date || ""))
@@ -60,11 +71,16 @@ function initDetail() {
           : 0,
     );
   const n = updates.length;
+  // "Last update" is the newest dated entry; undated ones sort last.
+  const dated = updates.filter((u) =>
+    /^\d{4}-\d{2}-\d{2}/.test(String(u.date || "")),
+  );
+  const last = dated.length ? dated[dated.length - 1] : updates[n - 1];
   $("detail").innerHTML = `
  <div class="crumb"><a href="/">Home</a> / <a href="/manifesto/">Manifesto</a> / ${item.title}</div>
  <div class="bill"><div><small>${item.group} · ${num}</small><h1>${item.title}</h1><p>${item.subtitle}</p></div><div class="seal" aria-hidden="true"><strong>${num}</strong>Commitment</div></div>
  <div class="detail-grid">
- <section class="side-card detail-facts"><h2 class="side-title">Promise details</h2><dl class="facts"><div><dt>Category</dt><dd>${escHtml(item.group)}</dd></div><div><dt>Promise ID</dt><dd>${num}</dd></div><div><dt>Updates posted</dt><dd>${n || "None yet"}</dd></div><div><dt>Last update</dt><dd>${n ? shortDate(updates[n - 1].date) : "—"}</dd></div></dl><div class="progress-head"><small>Overall completion</small><strong>${progress == null ? "Update pending" : progress + "%"}</strong></div><div class="progress-track" role="progressbar" aria-label="${escHtml(item.title)} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress || 0}" aria-valuetext="${progress == null ? "Progress not yet updated" : progress + "% complete"}">${progress == null ? '<i class="bolt"></i>' : '<i class="progress-fill" style="width:' + progress + '%"></i>'}</div></section>
+ <section class="side-card detail-facts"><h2 class="side-title">Promise details</h2><dl class="facts"><div><dt>Category</dt><dd>${escHtml(item.group)}</dd></div><div><dt>Promise ID</dt><dd>${num}</dd></div><div><dt>Updates posted</dt><dd>${n || "None yet"}</dd></div><div><dt>Last update</dt><dd>${last ? shortDate(last.date) : "—"}</dd></div></dl><div class="progress-head"><small>Overall completion</small><strong>${progress == null ? "Update pending" : progress + "%"}</strong></div><div class="progress-track" role="progressbar" aria-label="${escHtml(item.title)} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress || 0}" aria-valuetext="${progress == null ? "Progress not yet updated" : progress + "% complete"}">${progress == null ? '<i class="bolt"></i>' : '<i class="progress-fill" style="width:' + progress + '%"></i>'}</div></section>
  <div class="detail-main"><section class="timeline" aria-labelledby="timeline-title"><div class="timeline-head"><h2 class="side-title" id="timeline-title">Update timeline</h2><span class="timeline-count">${n ? n + (n === 1 ? " update" : " updates") : "No updates yet"}</span></div>${n ? '<ol class="timeline-list">' + updates.map(renderUpdate).join("") + "</ol>" : '<p class="timeline-empty">No updates have been posted for this promise yet. Check back soon<span>.</span></p>'}</section></div>
  <div class="detail-more">
  <section class="side-card"><h2 class="side-title">What this promise includes</h2><ol class="promise-activity-list">${(item.activities || []).map((text) => "<li>" + text + "</li>").join("")}</ol></section>
