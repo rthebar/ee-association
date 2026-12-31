@@ -646,6 +646,27 @@ main {
   font-size: 18px;
   text-underline-offset: 5px;
 }
+.contact-links {
+  display: grid;
+  gap: 8px;
+}
+.contacts .contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  text-decoration: none;
+}
+.contacts .contact-link svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+.contacts .contact-link span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
 .semester-list > * {
   display: grid;
   grid-template-columns: 1fr auto;

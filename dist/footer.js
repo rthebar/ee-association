@@ -40,6 +40,13 @@
     return clean ? "@" + clean : "";
   }
 
+  const icons = {
+    instagram:
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg>',
+    email:
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 7l9 6 9-6"></path></svg>',
+  };
+
   function renderFooter() {
     const footer = document.querySelector("footer");
     if (!footer) return;
@@ -65,23 +72,35 @@
     const connectItems = [];
     if (igHref) {
       connectItems.push(
-        '<a href="' +
+        '<a class="contact-link" href="' +
           esc(igHref) +
-          '" target="_blank" rel="noopener">' +
+          '" target="_blank" rel="noopener" aria-label="Instagram ' +
           esc(igLabel) +
-          "</a>",
+          '">' +
+          icons.instagram +
+          "<span>" +
+          esc(igLabel) +
+          "</span></a>",
       );
     }
     if (emailHref) {
       connectItems.push(
-        '<a href="' + esc(emailHref) + '">' + esc(email) + "</a>",
+        '<a class="contact-link" href="' +
+          esc(emailHref) +
+          '" aria-label="Email ' +
+          esc(email) +
+          '">' +
+          icons.email +
+          "<span>" +
+          esc(email) +
+          "</span></a>",
       );
     }
 
     const connectBlock = connectItems.length
-      ? '<div id="footerConnect"><small>Connect</small><strong>EE Association</strong>' +
+      ? '<div id="footerConnect"><small>Connect</small><strong>EE Association</strong><div class="contact-links">' +
         connectItems.join("") +
-        "</div>"
+        "</div></div>"
       : "";
 
     footer.outerHTML =
