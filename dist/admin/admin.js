@@ -560,7 +560,7 @@
       const num = "P" + String(i + 1).padStart(3, "0");
       const details = document.createElement("details");
       details.className = "promise-editor";
-      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="${esc(item.short)}"></label></div><label>Description<textarea data-f="description">${esc(item.description)}</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">${esc((item.activities || []).join('\n'))}</textarea></label><div class="updates-editor"><h4>Updates</h4><p class="hint">Each update is shown on the public page as a dated timeline entry. Add a note and photos as proof.</p><div class="update-list"></div><button type="button" class="btn update-add">+ Add update</button></div></div>`;
+      details.innerHTML = `<summary>${num} · ${esc(item.title)}</summary><div class="editor-body"><div class="form-row"><label>Progress<select data-f="progress"><option value="">Update pending</option>${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((n) => '<option value="' + n + '"' + (item.progress === n ? " selected" : "") + ">" + n + "%</option>").join("")}</select></label><label>Short summary<input data-f="short" value="${esc(item.short)}"></label></div><label>Description<textarea data-f="description">${esc(item.description)}</textarea></label><label>Focus areas (one per line)<textarea data-f="activities">${esc((item.activities || []).join("\n"))}</textarea></label><div class="updates-editor"><h4>Updates</h4><p class="hint">Each update is shown on the public page as a dated timeline entry. Add a note and photos as proof.</p><div class="update-list"></div><button type="button" class="btn update-add">+ Add update</button></div></div>`;
       details.querySelector("[data-f=progress]").onchange = (e) => {
         item.progress = e.target.value === "" ? null : Number(e.target.value);
       };
@@ -582,8 +582,7 @@
         const entries = editor.querySelector(".update-list");
         entries.innerHTML = "";
         item.updates.forEach((entry, k) => {
-          if (!entry || typeof entry !== "object")
-            entry = item.updates[k] = {};
+          if (!entry || typeof entry !== "object") entry = item.updates[k] = {};
           if (!Array.isArray(entry.photos)) entry.photos = [];
           const row = document.createElement("div");
           row.className = "update-item";

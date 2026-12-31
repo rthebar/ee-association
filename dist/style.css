@@ -1561,10 +1561,6 @@ dialog .actions {
   }
 }
 
-
-
-
-
 .admin-bar .brand,
 .admin-bar .tag,
 .bar-right a,
@@ -1583,7 +1579,7 @@ dialog .actions {
     flex-wrap: wrap;
   }
   .admin-bar > .row {
-    height: auto;          /* overrides header .row { height: 60px } */
+    height: auto; /* overrides header .row { height: 60px } */
     padding-block: 10px;
     justify-content: space-between;
     row-gap: 10px;
@@ -1596,7 +1592,6 @@ dialog .actions {
     justify-content: flex-end;
   }
 }
-
 
 #mode {
   display: none;

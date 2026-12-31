@@ -27,6 +27,7 @@
     if (Array.isArray(d.placementImages))
       window.eePlacementImages = d.placementImages;
     if (d.stats) window.eePlacementStats = d.stats;
+    if (typeof window.renderFooter === "function") window.renderFooter();
   }
   window.eeCMS = { config: cfg, source: "built-in", row: null };
 
