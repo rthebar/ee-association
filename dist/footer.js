@@ -43,7 +43,10 @@
   function renderFooter() {
     const footer = document.querySelector("footer");
     if (!footer) return;
-    const a = window.association || {};
+    const a =
+      (typeof association !== "undefined" && association) ||
+      window.association ||
+      {};
     const secretary = Object.assign({}, defaults.secretary, a.secretary || {});
     const jointSecretary = Object.assign(
       {},
