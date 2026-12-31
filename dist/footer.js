@@ -87,7 +87,7 @@
     }
 
     const connectBlock = connectItems.length
-      ? '<div id="footerConnect"><small>Connect</small><strong>EE Association</strong><div class="contact-links">' +
+      ? '<div id="ee-footer-info"><small>Connect</small><strong>EE Association</strong><div class="contact-links">' +
         connectItems.join("") +
         "</div></div>"
       : "";
@@ -134,7 +134,9 @@
   window.renderFooter = renderFooter;
   renderFooter();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderFooter, { once: true });
+    document.addEventListener("DOMContentLoaded", renderFooter, {
+      once: true,
+    });
   } else {
     renderFooter();
   }
