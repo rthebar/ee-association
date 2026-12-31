@@ -1,52 +1,153 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin | EE Association · CET</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin/admin.css"></head><body>
-<header class="admin-bar"><div class="wrap row"><div class="row" style="gap:14px"><a class="brand" href="/"><i class="bolt"></i> EE ASSOCIATION</a><span class="tag">Admin</span></div><div class="bar-right"><span class="tag" id="mode">Local demo</span><a href="/">View site ↗</a><button id="signout" hidden>Sign out</button></div></div></header>
-<main class="admin-main"><div class="wrap">
-<section id="login" class="admin-gate"><i class="bolt" aria-hidden="true"></i><h1>Admin<span style="color:var(--ink)">.</span></h1><p>Sign in to update events, posters, contacts and manifesto progress without editing code.</p><div class="notice err" id="login-error"></div><form id="login-form"></form></section>
-<div id="app" hidden>
- <div class="notice" id="notice"></div>
- <div class="admin-toolbar"><div><strong style="font:24px Anton;text-transform:uppercase">Content editor</strong><div class="meta" id="status">Not saved yet</div></div><div class="actions"><button class="btn" id="save-draft">Save draft</button><button class="btn primary" id="publish">Save &amp; publish</button></div></div>
- <div id="local-tools" class="admin-note" hidden><strong>Local demo mode.</strong> Changes are saved in this browser only. To publish on the current static host, <button id="download-data" style="text-decoration:underline">download data.js</button> and <button id="download-assoc" style="text-decoration:underline">association.js</button> and replace those files in <code>dist/</code>. Configure Supabase for live one-click publishing.</div>
- <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-  <button type="button" data-tab="events" aria-selected="true">Events &amp; workshops</button>
-  <button type="button" data-tab="placements" aria-selected="false">Placements</button>
-  <button type="button" data-tab="contacts" aria-selected="false">Contacts &amp; links</button>
-  <button type="button" data-tab="manifesto" aria-selected="false">Manifesto progress</button>
- </div>
+<!doctype html>
+<html lang="en">
 
- <section class="admin-panel active" id="tab-events" role="tabpanel">
-  <h2>Events &amp; workshops</h2><p class="hint">Add, edit or remove events. Uploading a poster image attaches it to the event card on the public site.</p>
-  <div class="admin-grid"><div class="admin-card"><h3 id="event-form-title">Add event</h3><form id="event-form">
-   <div class="form-row"><label>Title<input name="title" required></label><label>Kind<input name="kind" placeholder="Workshop, Bootcamp…" required></label></div>
-   <div class="form-row"><label>Group<select name="group" id="event-group"></select></label><label>Status<select name="status"><option>Registration Open</option><option>Upcoming</option><option>Ongoing</option><option>Completed</option><option>Date TBA</option></select></label></div>
-   <div class="form-row"><label>Date<input name="date" placeholder="Date TBA"></label><label>Poster image (optional)<input type="file" name="photo" accept="image/*"></label></div>
-   <img class="admin-preview" id="event-preview" alt="Poster preview">
-   <label>Description<textarea name="blurb" required></textarea></label>
-   <label>Preparation tip (optional)<input name="tip" placeholder="Try sketching an LED circuit before the session."></label>
-   <div class="actions"><button class="btn primary" type="submit" id="event-submit">Add event</button><button class="btn" type="button" id="event-cancel" hidden>Cancel</button></div>
-  </form></div>
-  <div class="admin-card"><h3>Existing events</h3><div class="admin-list" id="event-list"></div></div></div>
- </section>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin | EE Association · CET</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
 
- <section class="admin-panel" id="tab-placements" role="tabpanel">
-  <h2>Placements</h2><p class="hint">Update headline stats, the four poster categories, and upload official placement posters to the reel.</p>
-  <div class="admin-grid"><div>
-   <div class="admin-card" style="margin-bottom:22px"><h3>Headline figures</h3><div class="form-row"><label>Placement offers<input id="stat-offers"></label><label>Highest package<input id="stat-highest"></label></div></div>
-   <div class="admin-card"><h3>Placement poster images</h3><div class="upload-row"><label>Upload a poster<input type="file" id="placement-file" accept="image/*" multiple></label><button class="btn primary" id="placement-upload">Upload</button></div><div class="thumb-list" id="placement-thumbs"></div></div>
-  </div>
-  <div class="admin-card"><h3>Poster categories</h3><div class="admin-list" id="category-list"></div></div></div>
- </section>
+<body>
+    <header class="admin-bar">
+        <div class="wrap row">
+            <div class="row" style="gap:14px"><a class="brand" href="/"><i class="bolt"></i> EE ASSOCIATION</a><span
+                    class="tag">Admin</span></div>
+            <div class="bar-right"><span class="tag" id="mode">Local demo</span><a href="/">View site ↗</a><button
+                    id="signout" hidden>Sign out</button></div>
+        </div>
+    </header>
+    <main class="admin-main">
+        <div class="wrap">
+            <section id="login" class="admin-gate"><i class="bolt" aria-hidden="true"></i>
+                <h1>Admin<span style="color:var(--ink)">.</span></h1>
+                <p>Sign in to update events, posters, contacts and manifesto progress. Message Association peeps for
+                    access. PS: If you're here by some shenanigans, message to work with us.</p>
+                <div class="notice err" id="login-error"></div>
+                <form id="login-form"></form>
+            </section>
+            <div id="app" hidden>
+                <div class="notice" id="notice"></div>
+                <div class="admin-toolbar">
+                    <div><strong style="font:24px Anton;text-transform:uppercase">Content editor</strong>
+                        <div class="meta" id="status">Not saved yet</div>
+                    </div>
+                    <div class="actions"><button class="btn" id="save-draft">Save draft</button><button
+                            class="btn primary" id="publish">Save &amp; publish</button></div>
+                </div>
+                <div id="local-tools" class="admin-note" hidden><strong>Local demo mode.</strong> Changes are saved in
+                    this browser only. To publish on the current static host, <button id="download-data"
+                        style="text-decoration:underline">download data.js</button> and <button id="download-assoc"
+                        style="text-decoration:underline">association.js</button> and replace those files in
+                    <code>dist/</code>. Configure Supabase for live one-click publishing.
+                </div>
+                <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                    <button type="button" data-tab="events" aria-selected="true">Events &amp; workshops</button>
+                    <button type="button" data-tab="placements" aria-selected="false">Placements</button>
+                    <button type="button" data-tab="contacts" aria-selected="false">Contacts &amp; links</button>
+                    <button type="button" data-tab="manifesto" aria-selected="false">Manifesto progress</button>
+                </div>
 
- <section class="admin-panel" id="tab-contacts" role="tabpanel">
-  <h2>Contacts &amp; links</h2><p class="hint">These appear in the site footer and the Academics resource lists. Leave a field blank to show “pending”.</p>
-  <div class="admin-card" style="margin-bottom:22px"><h3>Association contacts</h3><div class="form-row"><label>Secretary name<input id="c-sec-name"></label><label>Secretary phone<input id="c-sec-phone"></label></div><div class="form-row"><label>Joint Secretary name<input id="c-jsec-name"></label><label>Joint Secretary phone<input id="c-jsec-phone"></label></div><div class="form-row"><label>Instagram handle<input id="c-instagram" placeholder="username"></label><label>Email<input id="c-email"></label></div></div>
-  <div class="admin-card"><h3>Academic Drive links</h3><p class="hint">Paste full https:// Google Drive folder links for each semester.</p><div class="link-grid" id="drive-grid"></div></div>
- </section>
+                <section class="admin-panel active" id="tab-events" role="tabpanel">
+                    <h2>Events &amp; workshops</h2>
+                    <p class="hint">Add, edit or remove events. Uploading a poster image attaches it to the event card
+                        on the public site.</p>
+                    <div class="admin-grid">
+                        <div class="admin-card">
+                            <h3 id="event-form-title">Add event</h3>
+                            <form id="event-form">
+                                <div class="form-row"><label>Title<input name="title" required></label><label>Kind<input
+                                            name="kind" placeholder="Workshop, Bootcamp…" required></label></div>
+                                <div class="form-row"><label>Group<select name="group"
+                                            id="event-group"></select></label><label>Status<select name="status">
+                                            <option>Registration Open</option>
+                                            <option>Upcoming</option>
+                                            <option>Ongoing</option>
+                                            <option>Completed</option>
+                                            <option>Date TBA</option>
+                                        </select></label></div>
+                                <div class="form-row"><label>Date<input name="date"
+                                            placeholder="Date TBA"></label><label>Poster image (optional)<input
+                                            type="file" name="photo" accept="image/*"></label></div>
+                                <img class="admin-preview" id="event-preview" alt="Poster preview">
+                                <label>Description<textarea name="blurb" required></textarea></label>
+                                <label>Preparation tip (optional)<input name="tip"
+                                        placeholder="Try sketching an LED circuit before the session."></label>
+                                <div class="actions"><button class="btn primary" type="submit" id="event-submit">Add
+                                        event</button><button class="btn" type="button" id="event-cancel"
+                                        hidden>Cancel</button></div>
+                            </form>
+                        </div>
+                        <div class="admin-card">
+                            <h3>Existing events</h3>
+                            <div class="admin-list" id="event-list"></div>
+                        </div>
+                    </div>
+                </section>
 
- <section class="admin-panel" id="tab-manifesto" role="tabpanel">
-  <h2>Manifesto progress</h2><p class="hint">Set completion percentages, edit descriptions and adjust focus areas and post dated updates with photos as proof. Leave progress as “Update pending” until confirmed.</p>
-  <div id="manifesto-list"></div>
- </section>
-</div></main>
-<script src="/association.js"></script><script src="/data.js"></script><script src="/supabase-config.js"></script><script src="/lib/supabase-client.js"></script><script src="/cms.js"></script><script src="/admin/admin.js"></script></body></html>
+                <section class="admin-panel" id="tab-placements" role="tabpanel">
+                    <h2>Placements</h2>
+                    <p class="hint">Update headline stats, the four poster categories, and upload official placement
+                        posters to the reel.</p>
+                    <div class="admin-grid">
+                        <div>
+                            <div class="admin-card" style="margin-bottom:22px">
+                                <h3>Headline figures</h3>
+                                <div class="form-row"><label>Placement offers<input
+                                            id="stat-offers"></label><label>Highest package<input
+                                            id="stat-highest"></label></div>
+                            </div>
+                            <div class="admin-card">
+                                <h3>Placement poster images</h3>
+                                <div class="upload-row"><label>Upload a poster<input type="file" id="placement-file"
+                                            accept="image/*" multiple></label><button class="btn primary"
+                                        id="placement-upload">Upload</button></div>
+                                <div class="thumb-list" id="placement-thumbs"></div>
+                            </div>
+                        </div>
+                        <div class="admin-card">
+                            <h3>Poster categories</h3>
+                            <div class="admin-list" id="category-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-panel" id="tab-contacts" role="tabpanel">
+                    <h2>Contacts &amp; links</h2>
+                    <p class="hint">These appear in the site footer and the Academics resource lists. Leave a field
+                        blank to show “pending”.</p>
+                    <div class="admin-card" style="margin-bottom:22px">
+                        <h3>Association contacts</h3>
+                        <div class="form-row"><label>Secretary name<input id="c-sec-name"></label><label>Secretary
+                                phone<input id="c-sec-phone"></label></div>
+                        <div class="form-row"><label>Joint Secretary name<input id="c-jsec-name"></label><label>Joint
+                                Secretary phone<input id="c-jsec-phone"></label></div>
+                        <div class="form-row"><label>Instagram handle<input id="c-instagram"
+                                    placeholder="username"></label><label>Email<input id="c-email"></label></div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Academic Drive links</h3>
+                        <p class="hint">Paste full https:// Google Drive folder links for each semester.</p>
+                        <div class="link-grid" id="drive-grid"></div>
+                    </div>
+                </section>
+
+                <section class="admin-panel" id="tab-manifesto" role="tabpanel">
+                    <h2>Manifesto progress</h2>
+                    <p class="hint">Set completion percentages, edit descriptions and adjust focus areas and post dated
+                        updates with photos as proof. Leave progress as “Update pending” until confirmed.</p>
+                    <div id="manifesto-list"></div>
+                </section>
+            </div>
+    </main>
+    <script src="/association.js"></script>
+    <script src="/data.js"></script>
+    <script src="/supabase-config.js"></script>
+    <script src="/lib/supabase-client.js"></script>
+    <script src="/cms.js"></script>
+    <script src="/admin/admin.js"></script>
+</body>
+
+</html>
