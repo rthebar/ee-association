@@ -1,11 +1,4 @@
 (function () {
-  const defaults = {
-    secretary: { name: "Noel Tom Jain", phone: "+91 62389 99360" },
-    jointSecretary: { name: "Nandanlal", phone: "+91 80890 30906" },
-    instagram: "",
-    email: "",
-  };
-
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -54,14 +47,10 @@
       (typeof association !== "undefined" && association) ||
       window.association ||
       {};
-    const secretary = Object.assign({}, defaults.secretary, a.secretary || {});
-    const jointSecretary = Object.assign(
-      {},
-      defaults.jointSecretary,
-      a.jointSecretary || {},
-    );
-    const instagram = (a.instagram || defaults.instagram || "").trim();
-    const email = (a.email || defaults.email || "").trim();
+    const secretary = a.secretary || {};
+    const jointSecretary = a.jointSecretary || {};
+    const instagram = String(a.instagram || "").trim();
+    const email = String(a.email || "").trim();
 
     const secPhoneHref = telHref(secretary.phone);
     const jsecPhoneHref = telHref(jointSecretary.phone);
@@ -110,7 +99,7 @@
       '    <div class="contacts">' +
       '      <div id="secretary">' +
       "        <small>Association Secretary</small><strong>" +
-      esc(secretary.name || defaults.secretary.name) +
+      esc(secretary.name || "Pending") +
       "</strong>" +
       (secPhoneHref
         ? '        <a href="' +
@@ -122,7 +111,7 @@
       "      </div>" +
       '      <div id="jointSecretary">' +
       "        <small>Joint Secretary</small><strong>" +
-      esc(jointSecretary.name || defaults.jointSecretary.name) +
+      esc(jointSecretary.name || "Pending") +
       "</strong>" +
       (jsecPhoneHref
         ? '        <a href="' +
